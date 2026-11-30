@@ -15,11 +15,7 @@ class Snake:
         
     def create_snake(self):
         for position in STARTING_POSITIONS:
-            new_seg = t.Turtle("square")
-            new_seg.pu()
-            new_seg.color("white")
-            new_seg.goto(position)
-            self.segments.append(new_seg)
+            self.add_segment(position)
     def off(self):
         sys.exit()
             
@@ -35,8 +31,24 @@ class Snake:
     def right(self):
         if self.head.heading() != LEFT:
             self.head.setheading(RIGHT)
-        
+    
+    def add_segment(self, position):
+        new_seg = t.Turtle("square")
+        new_seg.pu()
+        new_seg.color("white")
+        new_seg.goto(position)
+        self.segments.append(new_seg)
 
+    def extend(self):
+        self.add_segment(self.segments[-1].position())
+        
+    def has_collided(self):
+        if self.head.xcor() < -290 or self.head.xcor() > 290 or self.head.ycor() < -290 or self.head.ycor() > 290:
+            return True
+        else:
+            for seg in self.segments[:1:-1]:
+                if self.head.distance(seg) < 10:
+                    return True
     def move(self):
         for seg in range(len(self.segments) - 1, 0, -1):
             new_x = self.segments[seg-1].xcor()
