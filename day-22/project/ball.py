@@ -1,3 +1,4 @@
+import random
 from turtle import Turtle
 
 class Ball(Turtle):
@@ -10,6 +11,7 @@ class Ball(Turtle):
         self.goto(-300, 200)
         self.x_move = 10
         self.y_move = 10
+        self.pace = 0.1
     
     def has_collided(self):
         if self.ycor() > 280 or self.ycor() < -280:
@@ -26,3 +28,16 @@ class Ball(Turtle):
         
     def hit(self):
         self.x_move *= -1
+        rand_r = random.randint(50, 200)
+        rand_g = random.randint(50, 200)
+        rand_b = random.randint(50, 200)
+        self.pace *= 0.9
+
+        self.color((rand_r, rand_g, rand_b))
+    
+    def set_pace(self, pace):
+        self.pace(pace)
+    def reset(self):
+        self.goto(0,0)
+        self.pace = 0.1
+        self.hit()
