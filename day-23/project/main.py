@@ -27,10 +27,11 @@ async def main():
 
     s = Scoreboard()
     while game_is_on:
-        await asyncio.sleep(0.001)
+        await asyncio.sleep(0.1)
         manager.move_cars()
-        if p.ycor() >= 250:
+        if p.is_at_finish_line():
             s.next_level()
+            manager.level_up()
             p.back_to_start()
         for car in manager.cars:
             if car.xcor() < -300:

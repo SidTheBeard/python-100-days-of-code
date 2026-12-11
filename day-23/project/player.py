@@ -16,6 +16,9 @@ class Player(Turtle):
         
     def back_to_start(self):
         self.goto(0,-280)
+        
+    def is_at_finish_line(self):
+        return self.ycor() >= FINISH_LINE_Y
 
     def move_forward(self):
         self.forward(MOVE_DISTANCE)
