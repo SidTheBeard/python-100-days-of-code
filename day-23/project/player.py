@@ -12,6 +12,13 @@ class Player(Turtle):
         self.color("black")
         self.setheading(90)
         self.pu()
+        self.back_to_start()
+        
+    def back_to_start(self):
+        self.goto(0,-280)
 
-    def move(self):
+    def move_forward(self):
         self.forward(MOVE_DISTANCE)
+
+    def move_back(self):
+        self.forward(MOVE_DISTANCE * -1)

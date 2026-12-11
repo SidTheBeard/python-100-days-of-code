@@ -14,8 +14,9 @@ class CarManager:
         self.movement = MOVE_INCREMENT
     
     async def add_cars(self, amount=1):
+        await asyncio.sleep(1)
         rand_color = random.randint(0, len(COLORS)-1)
-        y = random.randint(-250, 300)
+        y = random.randint(-250, 250)
         new_car = t.Turtle()
         new_car.pu()
         new_car.shape("square")
@@ -27,7 +28,6 @@ class CarManager:
         
         self.cars.append(new_car)
         
-        await asyncio.sleep(1)
     
     def move_cars(self):
         for car in self.cars:
