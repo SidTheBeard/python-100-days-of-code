@@ -4,10 +4,13 @@ from turtle import Turtle
 ALIGN = "center"
 FONT = ("Arial", 24, "bold")
 HIGH_SCORE_PATH = "high_score.txt"
-fd = os.open(HIGH_SCORE_PATH, os.O_CREAT | os.O_RDWR, 0o644)
-os.lseek(fd, 0, os.SEEK_SET)
-data = os.read(fd, 2)
-record_score = int.from_bytes(data, "big") if len(data) == 2 else 0
+file = open(HIGH_SCORE_PATH,)
+# fd = os.open(HIGH_SCORE_PATH, os.O_CREAT | os.O_RDWR, 0o644)
+# os.lseek(fd, 0, os.SEEK_SET)
+# data = os.read(fd, 2)
+# record_score = int.from_bytes(data, "big") if len(data) == 2 else 0
+record_score = int(file.read())
+file.close()
 
 print(record_score)
 class Scoreboard(Turtle):
@@ -32,11 +35,13 @@ class Scoreboard(Turtle):
         self.write("GAME OVER", align=ALIGN, font=FONT)
         
         if self.score > record_score:
-            try:
-                os.lseek(fd, 0, os.SEEK_SET)  # ← rewind to byte 0
-                os.write(fd, self.high_score.to_bytes(2, "big"))
-            finally:
-                os.close(fd)  # always close to avoid leaking descriptors
+            with open(HIGH_SCORE_PATH, mode="w") as file:
+                file.write(str(self.high_score))
+            # try:
+                # os.lseek(fd, 0, os.SEEK_SET)  # ← rewind to byte 0
+                # os.write(fd, self.high_score.to_bytes(2, "big"))
+            # finally:
+                # os.close(fd)  # always close to avoid leaking descriptors
 
     def refresh(self):
         self.clear()
