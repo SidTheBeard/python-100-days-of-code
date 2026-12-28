@@ -1,0 +1,5 @@
+test | spam.receiver.2024@gmail.com | test
+Amazon | spam.receiver.2024@gmail.com | test2
+test3 | spam.receiver.2024@gmail.com | test3
+test5 | spam.receiver.2024@gmail.com | test5
+test6 | spam.receiver.2024@gmail.com | test6
